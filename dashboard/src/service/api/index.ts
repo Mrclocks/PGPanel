@@ -3,7 +3,7 @@
  * Do not edit manually.
  * PasarGuardAPI
  * Unified GUI Censorship Resistant Solution
- * OpenAPI spec version: 5.5.1
+ * OpenAPI spec version: 5.6.0
  */
 import {
   useMutation,
@@ -3100,6 +3100,7 @@ export const GetExpiredUsersTarget = {
   on_hold: 'on_hold',
   disabled: 'disabled',
   inactive: 'inactive',
+  ownerless: 'ownerless',
 } as const;
 
 export type DeleteExpiredUsersParams = {
@@ -3119,6 +3120,7 @@ export const DeleteExpiredUsersTarget = {
   on_hold: 'on_hold',
   disabled: 'disabled',
   inactive: 'inactive',
+  ownerless: 'ownerless',
 } as const;
 
 export type GetSubUserUsageParams = {
@@ -17977,11 +17979,12 @@ export const getGetExpiredUsersUrl = (params?: GetExpiredUsersParams,) => {
 /**
  * Get cleanup-target users in the specified scope.
  *
- * - **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive`
+ * - **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive` | `ownerless`
  * - **expired_after** / **expired_before** UTC datetime (optional)
  * - For `expired`: filters by expiration date.
  * - For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).
  * - For `inactive`: filters by last activity (online_at, or created_at if never online); expired_before is required.
+ * - For `ownerless`: users without an admin (e.g. left behind by a deleted admin); takes no dates and no admin_username.
  * @summary Get Expired Users
  */
 export const getExpiredUsers = async (params?: GetExpiredUsersParams, options?: RequestInit): Promise<string[]> => {
@@ -18092,11 +18095,12 @@ export const getDeleteExpiredUsersUrl = (params?: DeleteExpiredUsersParams,) => 
 /**
  * Delete cleanup-target users in the specified scope.
  *
- * - **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive`
+ * - **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive` | `ownerless`
  * - **expired_after** / **expired_before** UTC datetime (optional)
  * - For `expired`: filters by expiration date.
  * - For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).
  * - For `inactive`: filters by last activity (online_at, or created_at if never online); expired_before is required.
+ * - For `ownerless`: users without an admin (e.g. left behind by a deleted admin); takes no dates and no admin_username.
  * - **dry_run**: if true, returns users that would be deleted without deleting them.
  * @summary Delete Expired Users
  */
